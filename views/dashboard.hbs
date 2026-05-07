@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeBand Cloud Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <header>
+        <h1>SafeBand Cloud Dashboard</h1>
+        <div id="connection-status" class="status-indicator">Connecting...</div>
+    </header>
+
+    <main id="dashboard-container">
+        <div id="alerts-container"></div>
+        
+        <div id="worker-grid">
+            {{#each workers}}
+            <div class="worker-card" id="worker-{{worker_id}}" data-status="{{status}}">
+                <div class="card-header">
+                    <h2>Worker: {{worker_id}}</h2>
+                    <span class="badge status-badge">{{status}}</span>
+                </div>
+                <div class="telemetry-grid">
+                    <div class="telemetry-item">
+                        <label>Temp</label>
+                        <span class="value temp-value">{{telemetry.temperature}}°C</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <label>Humidity</label>
+                        <span class="value humidity-value">{{telemetry.humidity}}%</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <label>Heat Risk</label>
+                        <span class="value heat-value">{{telemetry.heat_risk}}</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <label>Acc (X,Y,Z)</label>
+                        <span class="value acc-value">{{telemetry.ax}}, {{telemetry.ay}}, {{telemetry.az}}</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <small>Last Seen: <span class="last-seen-value">{{lastSeen}}</span></small>
+                </div>
+            </div>
+            {{else}}
+            <p id="no-workers">No workers connected yet.</p>
+            {{/each}}
+        </div>
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
